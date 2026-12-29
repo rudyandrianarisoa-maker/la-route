@@ -1,0 +1,90 @@
+// Leçons du thème « Circulation routière ». Chaque écran : titre, texte (**gras**), scène ou panneaux.
+export const LECONS = [
+  { id: 1, t: 'Lire un panneau d’un coup d’œil', s: 'Formes et couleurs', e: [
+    { t: 'La forme parle avant le dessin', x: 'De loin, tu vois d’abord la forme et la couleur. **Triangle** à bord rouge : danger. **Rond rouge** : interdiction. **Rond bleu** : obligation. **Carré bleu** : information.', p: ['A14', 'B0', 'B21b', 'C12'] },
+    { t: 'Deux formes uniques', x: 'L’**octogone** n’est utilisé que pour le Stop, et le triangle **pointe en bas** pour « Cédez le passage ». On les reconnaît même sales, enneigés ou vus de dos.', p: ['AB4', 'AB3a'] },
+    { t: 'Le losange jaune', x: 'Tu es sur une **route prioritaire** : ceux qui arrivent des autres routes doivent te laisser passer. Barré de noir, il annonce que tu vas **perdre** cette priorité.', p: ['AB6', 'AB7'] },
+    { t: 'Même flèche, deux sens', x: 'Rond bleu : je **dois** aller tout droit à la prochaine intersection. Carré bleu : je suis dans une rue **à sens unique**. La forme change tout.', p: ['B21b', 'C12'] },
+    { t: 'Le rond blanc barré de noir', x: 'Il met fin aux interdictions **signalées par des panneaux** avant lui. Les règles générales restent : en agglomération, tu restes limité à 50 km/h.', p: ['B31'] },
+  ] },
+  { id: 2, t: 'Dangers et interdictions', s: 'Où ça commence, où ça finit', e: [
+    { t: 'Un danger s’annonce à l’avance', x: 'Hors agglomération, le triangle est placé à **150 m environ** du danger. En agglomération, à **50 m au plus**. Si la distance est différente, un petit panneau l’indique dessous.', sc: { t: 'vue', vit: 80, signes: [{ c: 'A1a' }] } },
+    { t: 'L’exception à connaître', x: 'Le panneau « circulation dans les deux sens » est placé **à l’endroit même** où le double sens commence. Dès qu’on le dépasse, on peut croiser quelqu’un.', p: ['A18'] },
+    { t: 'Deux ronds à ne pas confondre', x: 'Rond rouge plein à barre blanche : **sens interdit**, tu arrives du mauvais côté. Rond blanc à bord rouge : **aucun véhicule**, dans aucun des deux sens.', p: ['B1', 'B0'] },
+    { t: 'Interdiction de tourner', x: 'Elle vaut pour la **prochaine intersection** seulement. Pas besoin de panneau de fin.', p: ['B2a', 'B2c'] },
+    { t: 'Interdiction de dépasser', x: 'Elle vise les véhicules à moteur, **sauf les deux-roues sans side-car**. Un cycliste ou une moto peuvent donc être dépassés, si toutes les autres conditions sont réunies.', p: ['B3'] },
+  ] },
+  { id: 3, t: 'Obligations, informations et zones', s: 'Le monde des panneaux bleus', e: [
+    { t: 'La zone 30', x: 'La limite s’applique dans **toute la zone**, y compris après les intersections, jusqu’à ce qu’un panneau en annonce la fin ou le début d’une autre zone.', p: ['B30'] },
+    { t: 'La zone de rencontre', x: '**20 km/h maximum.** Les piétons peuvent marcher sur la chaussée et sont **prioritaires** sur les véhicules.', p: ['B52'] },
+    { t: 'L’aire piétonne', x: 'Seuls les véhicules qui **desservent** la zone ou y sont autorisés peuvent entrer, **à l’allure du pas**. Les piétons sont prioritaires.', p: ['B54'] },
+    { t: 'Vélo rond, vélo carré', x: 'Rond : la piste est **obligatoire** pour les cyclistes. Carré : elle est **conseillée**. Dans les deux cas, une voiture n’a rien à y faire.', p: ['B22a', 'C113'] },
+    { t: 'Impasse et autoroute', x: 'L’impasse **informe**, elle n’interdit pas d’entrer. Le panneau d’autoroute, lui, annonce des règles : pas de piéton, pas de cyclomoteur, **ni demi-tour ni marche arrière**.', p: ['C13a', 'C207'] },
+  ] },
+  { id: 4, t: 'Feux, agents et marquages', s: 'Qui commande quand tout se contredit', e: [
+    { t: 'L’ordre d’autorité', x: 'Un **agent** l’emporte sur les feux. Les **feux** l’emportent sur les panneaux de priorité. Les **panneaux** l’emportent sur la priorité à droite.', sc: { t: 'vue', route: 'ville', vit: 0, stop: 7, feu: { etat: 'rouge', z: 8 }, v: [{ k: 'agent', x: -.6, z: 10 }] } },
+    { t: 'Jaune fixe : on s’arrête', x: 'Le jaune n’est pas un « dépêche-toi ». La seule exception : si tu ne peux **plus t’arrêter sans danger**.', sc: { t: 'vue', route: 'ville', vit: 50, stop: 11, feu: { etat: 'jaune', z: 12 } } },
+    { t: 'Jaune clignotant : le feu ne décide plus', x: 'Tu peux passer, mais en respectant les **panneaux de priorité**. S’il n’y en a pas, c’est la **priorité à droite**.', sc: { t: 'vue', route: 'ville', vit: 30, feu: { etat: 'clignotant', z: 7, signe: 'AB3a' } } },
+    { t: 'Ligne continue', x: 'On ne la **franchit** pas et on ne la **chevauche** pas. Une seule exception : la chevaucher pour dépasser un **cycliste** ou une trottinette, si la visibilité et la distance le permettent.', sc: { t: 'vue', vit: 60, ligne: 'continue', v: [{ k: 'velo', x: .9, z: 10, c: 'jaune' }] } },
+    { t: 'Ligne mixte et flèches', x: 'Ligne mixte : seule compte la ligne **la plus proche de toi**. Les flèches courbées annoncent une ligne continue : dès la **première flèche**, renonce à dépasser.', sc: { t: 'vue', vit: 80, ligne: 'rabat', v: [{ k: 'camion', z: 26, c: 'blanc' }] } },
+  ] },
+  { id: 5, t: 'Priorité à droite, Stop, Cédez', s: 'Les trois régimes de base', e: [
+    { t: 'Aucun panneau ? Priorité à droite', x: 'Sans feu, sans panneau et sans agent, tu laisses passer celui qui vient de ta **droite**. Ici, la voiture 1 passe avant toi.', sc: { t: 'carrefour', ville: 1, v: [{ id: 'vous', de: 'S', go: 't' }, { id: '1', de: 'E', go: 't', c: 'rouge' }] } },
+    { t: 'Trouver l’ordre de passage', x: 'Cherche d’abord **celui qui n’a personne à sa droite** : il passe le premier. Puis recommence avec ceux qui restent.', sc: { t: 'carrefour', v: [{ id: 'vous', de: 'S', go: 't' }, { id: '1', de: 'E', go: 't', c: 'rouge' }, { id: '2', de: 'O', go: 't', c: 'jaune' }] } },
+    { t: 'Tourner à gauche', x: 'En tournant à gauche, tu coupes la route de ceux qui arrivent **en face** : tu les laisses passer, même sur une route prioritaire.', sc: { t: 'carrefour', v: [{ id: 'vous', de: 'S', go: 'g' }, { id: '1', de: 'N', go: 't', c: 'vert' }] } },
+    { t: 'Stop ou Cédez ?', x: 'Dans les deux cas, tu cèdes **à droite et à gauche**. Le Stop ajoute un **arrêt complet**, même si la route est vide. Au Cédez, tu t’arrêtes seulement si c’est nécessaire.', p: ['AB4', 'AB3a'] },
+    { t: 'Sorties de parking et chemins', x: 'Celui qui sort d’un **parking**, d’un **chemin de terre** ou franchit un **trottoir** n’a jamais la priorité, même s’il vient de ta droite.', sc: { t: 'carrefour', bras: ['N', 'S', 'E'], terre: ['E'], v: [{ id: 'vous', de: 'S', go: 't' }, { id: '1', de: 'E', go: 'g', c: 'vert' }] } },
+  ] },
+  { id: 6, t: 'Giratoires et cas particuliers', s: 'Ronds-points, bus, urgences', e: [
+    { t: 'Le carrefour à sens giratoire', x: 'Signalé par ce triangle, il fonctionne ainsi : **ceux qui sont sur l’anneau passent d’abord**. Ils arrivent par ta **gauche**.', sc: { t: 'giratoire', v: [{ id: 'vous', p: [218, 244], a: 0, lab: [-42, 10] }, { id: '1', c: 'rouge', p: [134, 135], a: 180 }] } },
+    { t: 'La priorité pour une seule intersection', x: 'Ce triangle te donne la priorité **à la prochaine intersection**, et seulement là. Le losange jaune, lui, vaut tout le long de la route.', p: ['AB2', 'AB6'] },
+    { t: 'Véhicules de secours', x: 'Pompiers, police ou SAMU avec leurs **avertisseurs** en marche : tu leur cèdes le passage, **même si tu as la priorité** ou le feu vert.', sc: { t: 'carrefour', ville: 1, signes: { S: 'AB6', N: 'AB6', E: 'AB3a', O: 'AB3a' }, v: [{ id: 'vous', de: 'S', go: 't' }, { id: '1', de: 'O', go: 't', k: 'pompier', c: 'rouge' }] } },
+    { t: 'Le bus qui repart', x: 'En **agglomération**, un bus qui quitte son arrêt doit pouvoir repartir : tu ralentis, et tu t’arrêtes s’il le faut.', sc: { t: 'vue', route: 'ville', vit: 40, v: [{ k: 'bus', x: .5, z: 13, c: 'vert', clig: 'g' }] } },
+    { t: 'Priorité ne veut pas dire « je fonce »', x: 'Même au feu vert, n’entre pas dans une intersection si tu risques d’y **rester bloqué**. Et ralentis toujours pour vérifier que les autres te laissent vraiment passer.', sc: { t: 'vue', route: 'ville', vit: 20, feu: { etat: 'vert', z: 7 }, v: [{ z: 15, c: 'gris', frein: 1 }, { z: 23, c: 'rouge', frein: 1 }] } },
+  ] },
+  { id: 7, t: 'Les vitesses à connaître', s: '50, 80, 90, 110, 130', e: [
+    { t: 'Par temps sec', x: '**50** en agglomération. **80** sur route à double sens (**90** si l’autorité locale l’a décidé et signalé). **110** sur route à deux chaussées séparées. **130** sur autoroute.', tab: [['Agglomération', '50'], ['Double sens', '80'], ['2 voies dans le même sens', '90'], ['Chaussées séparées', '110'], ['Autoroute', '130']] },
+    { t: 'Sous la pluie', x: 'Retiens **110 – 100 – 80** : autoroute, chaussées séparées, puis les autres routes hors agglomération. En agglomération, 50 ne change pas.', tab: [['Agglomération', '50'], ['Double sens', '80'], ['2 voies dans le même sens', '80'], ['Chaussées séparées', '100'], ['Autoroute', '110']] },
+    { t: 'Brouillard : tout à 50', x: 'Dès que la visibilité est **inférieure à 50 m**, la limite est de **50 km/h partout**, même sur autoroute. Moyen simple : 50 m, 50 km/h.', sc: { t: 'vue', route: 'autoroute', meteo: 'brouillard', vit: 50, v: [{ z: 13, c: 'rouge' }] } },
+    { t: 'En permis probatoire', x: '**110** sur autoroute limitée à 130, **100** sur chaussées séparées, **80** ailleurs hors agglomération. Pendant 3 ans, ou 2 ans après une conduite accompagnée. Dans cette application, les questions parlent d’un conducteur **confirmé**, sauf si elles précisent « permis probatoire ».', tab: [['Agglomération', '50'], ['Autres routes', '80'], ['Chaussées séparées', '100'], ['Autoroute à 130', '110']] },
+    { t: 'Les excès de vitesse', x: 'Points perdus : **1** sous 20 km/h d’excès (aucun sous 5), **2** de 20 à 29, **3** de 30 à 39, **4** de 40 à 49, **6** à partir de 50. Et à partir de 50 km/h au-dessus, c’est un **délit**.', tab: [['5 à 19 km/h', '−1'], ['20 à 29 km/h', '−2'], ['30 à 39 km/h', '−3'], ['40 à 49 km/h', '−4'], ['50 km/h et plus', '−6']] },
+  ] },
+  { id: 8, t: 'Les distances', s: 'Réagir, freiner, garder ses distances', e: [
+    { t: 'Réaction + freinage = arrêt', x: 'Entre l’obstacle et le coup de frein, il se passe **1 à 2 secondes** : la voiture continue à la même vitesse. Le freinage ne commence qu’après.', sc: { t: 'arret', r: 14, f: 14, max: 32, lr: 'Réaction', lf: 'Freinage' } },
+    { t: 'Combien de mètres en 1 seconde ?', x: 'Astuce : prends le chiffre des dizaines et **multiplie par 3**. À 50 km/h : 5 × 3 = **environ 15 m** par seconde. À 90 : environ 27 m (25 m exactement).', tab: [['50 km/h', '14 m'], ['80 km/h', '22 m'], ['90 km/h', '25 m'], ['130 km/h', '36 m']] },
+    { t: 'La règle des 2 secondes', x: 'La distance de sécurité est celle parcourue en **2 secondes** au moins. Repère un point fixe : quand la voiture de devant le passe, compte deux secondes.', sc: { t: 'vue', vit: 90, v: [{ z: 22, c: 'rouge' }] } },
+    { t: 'Sur autoroute : deux traits', x: 'Regarde la ligne de la **bande d’arrêt d’urgence** : garde au moins **deux traits** entre toi et le véhicule qui te précède. Un seul trait, c’est trop près.', sc: { t: 'traits' } },
+    { t: 'Ce qui allonge l’arrêt', x: '**Fatigue, alcool, téléphone** : tu réagis plus tard. **Vitesse, chaussée mouillée, pneus usés** : tu freines plus long. Tout s’additionne.', sc: { t: 'vue', meteo: 'pluie', vit: 80, v: [{ z: 20, c: 'blanc', frein: 1 }] } },
+  ] },
+  { id: 9, t: 'Croiser et dépasser', s: 'Quand y aller, quand renoncer', e: [
+    { t: 'Quatre questions avant de dépasser', x: 'Est-ce **autorisé** ? Est-ce que je **vois** assez loin ? Est-ce que je peux me **rabattre** ? Est-ce que quelqu’un est déjà en train de **me dépasser** ? Un seul doute : on reste derrière.', sc: { t: 'vue', vit: 80, v: [{ k: 'camion', z: 14, c: 'blanc' }], retro: { c: 'jaune' } } },
+    { t: 'Cyclistes et piétons : 1 m ou 1,50 m', x: 'Laisse au moins **1 m** en agglomération et **1,50 m** hors agglomération. Si la place manque, tu attends derrière.', sc: { t: 'vue', vit: 50, v: [{ k: 'velo', x: .9, z: 9, c: 'rouge' }] } },
+    { t: 'Virage, sommet de côte', x: 'Sur une route à double sens, **sans visibilité, pas de dépassement**. Aux intersections, on ne peut en principe dépasser que des deux-roues.', sc: { t: 'vue', vit: 70, cote: 1, v: [{ z: 13, c: 'gris' }] } },
+    { t: 'Passage étroit : regarde ta flèche', x: 'Ta flèche est toujours celle qui **monte**. Rouge : tu **cèdes** le passage. Blanche : tu as la **priorité**.', p: ['B15', 'C18'] },
+    { t: 'En forte pente', x: 'Si le croisement est difficile, celui qui **descend** s’arrête le premier. Et face à un obstacle, c’est celui qui l’a **de son côté** qui attend.', sc: { t: 'vue', montagne: 1, vit: 30, rive: false, v: [{ k: 'camion', x: -3.4, z: 16, face: 1, c: 'vert' }] } },
+  ] },
+  { id: 10, t: 'S’arrêter et stationner', s: 'Où, combien de temps, de quel côté', e: [
+    { t: 'Arrêt ou stationnement ?', x: 'C’est un **arrêt** si je m’immobilise juste le temps de faire monter, descendre ou charger, en restant **à proximité** pour pouvoir déplacer la voiture. Sinon, c’est un **stationnement**.', sc: { t: 'rue', v: [{ id: 'vous', x: 170, y: 197, clig: '2' }], perso: [[170, 226]] } },
+    { t: 'Une barre, deux barres', x: 'Une barre : **stationnement** interdit, l’arrêt reste possible. Croix : **arrêt et stationnement** interdits. Valable du côté du panneau, jusqu’à la **prochaine intersection**.', p: ['B6a1', 'B6d'] },
+    { t: 'Les lignes jaunes', x: 'Bordure **discontinue** : pas de stationnement. Bordure **continue** : pas d’arrêt non plus. Le **zigzag** réserve la place au bus.', sc: { t: 'rue', jaune: [20, 130], zigzag: [180, 340], v: [] } },
+    { t: 'Les endroits « très gênants »', x: 'Trottoir, passage piéton et les **5 m avant**, piste cyclable, place handicapée, bouche d’incendie : contravention de 4e classe, et fourrière possible.', sc: { t: 'rue', passage: 270, cote: [198, 270, '5 m'], v: [{ x: 160, y: 197, c: 'rouge' }] } },
+    { t: 'De quel côté ?', x: 'En agglomération : à **droite** si la rue est à double sens, à droite **ou** à gauche si elle est à sens unique. Et jamais plus de **7 jours** au même endroit.', sc: { t: 'rue', sensUnique: 1, v: [{ x: 130, y: 197, c: 'rouge' }, { x: 210, y: 83, c: 'vert' }] } },
+  ] },
+];
+
+/** Les dix thèmes de l'épreuve. Seul le premier est ouvert dans cette version. */
+export const THEMES = ['Circulation routière', 'Le conducteur', 'La route', 'Les autres usagers', 'Réglementation générale et notions diverses', 'Premiers secours', 'Prendre et quitter son véhicule', 'Mécanique et équipements', 'Sécurité du passager et du véhicule', 'Environnement'];
+
+/** Aide-mémoire : [code, explication courte]. */
+export const MEMO = [
+  ['Danger', 'Triangle à bord rouge : je ralentis et j’observe.', [['A1a', 'Virage à droite.'], ['A1b', 'Virage à gauche.'], ['A2b', 'Ralentisseur.'], ['A3', 'La chaussée se rétrécit des deux côtés.'], ['A4', 'Chaussée glissante.'], ['A13a', 'Endroit fréquenté par les enfants : école, aire de jeux…'], ['A13b', 'Passage pour piétons.'], ['A14', 'Autre danger, précisé si besoin par un panonceau.'], ['A17', 'Feux tricolores.'], ['A18', 'La circulation se fait dans les deux sens à partir d’ici.'], ['A21', 'Débouché de cyclistes.']]],
+  ['Priorité', 'Qui passe en premier ?', [['AB1', 'Prochaine intersection : priorité à droite.'], ['AB2', 'J’ai la priorité à la prochaine intersection, et à elle seule.'], ['AB3a', 'Je cède le passage à droite et à gauche.'], ['AB4', 'Arrêt complet, puis je cède à droite et à gauche.'], ['AB6', 'Ma route est prioritaire.'], ['AB7', 'Ma route n’est plus prioritaire.'], ['AB25', 'Carrefour à sens giratoire : je cède à ceux de l’anneau.'], ['B15', 'Passage étroit : je cède à ceux d’en face.'], ['C18', 'Passage étroit : j’ai la priorité sur ceux d’en face.']]],
+  ['Interdiction', 'Rond à bord rouge : je n’ai pas le droit.', [['B0', 'Aucun véhicule, dans aucun sens.'], ['B1', 'Sens interdit.'], ['B2a', 'Interdit de tourner à gauche à la prochaine intersection.'], ['B2c', 'Interdit de faire demi-tour.'], ['B3', 'Interdit de dépasser les véhicules à moteur, sauf les deux-roues sans side-car.'], ['B14_50', 'Vitesse limitée à 50 km/h.'], ['B6a1', 'Stationnement interdit. L’arrêt reste possible.'], ['B6d', 'Arrêt et stationnement interdits.'], ['B31', 'Fin des interdictions signalées avant.']]],
+  ['Obligation', 'Rond bleu : je dois.', [['B21b', 'Tout droit à la prochaine intersection.'], ['B21c1', 'À droite à la prochaine intersection.'], ['B22a', 'Piste ou bande obligatoire pour les cyclistes.']]],
+  ['Information et zones', 'Carré ou rectangle : on me renseigne.', [['C12', 'Rue à sens unique.'], ['C13a', 'Impasse.'], ['C20a', 'Le passage pour piétons est ici.'], ['C113', 'Piste ou bande conseillée et réservée aux cyclistes.'], ['C207', 'Début d’autoroute.'], ['B30', 'Entrée de zone 30.'], ['B52', 'Zone de rencontre : 20 km/h, piétons prioritaires.'], ['B54', 'Aire piétonne : allure du pas pour les véhicules autorisés.']]],
+];
+export const CHIFFRES = [
+  ['Vitesses maximales (km/h)', ['', 'Sec', 'Pluie', 'Probatoire'], [['Agglomération', '50', '50', '50'], ['Double sens', '80', '80', '80'], ['2 voies dans le même sens, sans terre-plein', '90', '80', '80'], ['Chaussées séparées', '110', '100', '100'], ['Autoroute', '130', '110', '110']], 'Sauf panneau contraire. Visibilité inférieure à 50 m : 50 km/h partout.', ['vit', 'srvit']],
+  ['Distances', ['', 'Valeur'], [['Distance de sécurité', '2 secondes au moins'], ['Sur autoroute', '2 traits de la bande d’arrêt d’urgence'], ['À 50 km/h, en 1 seconde', '14 m'], ['À 90 km/h, en 1 seconde', '25 m'], ['Dépasser un cycliste, en agglomération', '1 m'], ['Dépasser un cycliste, hors agglomération', '1,50 m'], ['Avant un passage piéton', '5 m libres']], '', ['srcond', 'R4144', 'R41711']],
+  ['Excès de vitesse', ['', 'Points'], [['Moins de 5 km/h', '0'], ['5 à 19 km/h', '1'], ['20 à 29 km/h', '2'], ['30 à 39 km/h', '3'], ['40 à 49 km/h', '4'], ['50 km/h et plus (délit)', '6']], '', ['vit', 'delit']],
+];
